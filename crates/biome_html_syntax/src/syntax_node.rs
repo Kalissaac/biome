@@ -22,3 +22,4 @@ pub type HtmlSyntaxElement = biome_rowan::SyntaxElement<HtmlLanguage>;
 pub type HtmlSyntaxNodeChildren = biome_rowan::SyntaxNodeChildren<HtmlLanguage>;
 pub type HtmlSyntaxElementChildren = biome_rowan::SyntaxElementChildren<HtmlLanguage>;
 pub type HtmlSyntaxList = biome_rowan::SyntaxList<HtmlLanguage>;
+pub type HtmlSyntaxNodeWithOffset = biome_rowan::SyntaxNodeWithOffset<HtmlLanguage>;

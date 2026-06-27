@@ -61,7 +61,7 @@ impl FormatNodeRule<JsTemplateChunkElement> for FormatJsTemplateChunkElement {
 
 /// Known identifier tag names that produce embedded languages.
 /// Must stay in sync with the `TemplateTag` entries in `JS_DETECTORS`.
-const KNOWN_EMBED_TAGS: &[&str] = &["css", "gql", "graphql"];
+const KNOWN_EMBED_TAGS: &[&str] = &["css", "gql", "graphql", "html"];
 
 /// Known object/callee names for member expressions (`styled.div```)
 /// and call expressions (`styled(Comp)```, `graphql(``)`).

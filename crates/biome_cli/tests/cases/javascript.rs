@@ -154,3 +154,47 @@ const Baz = styled.div`background-color: red !important; align: center; padding:
         result,
     ));
 }
+
+#[test]
+fn should_format_embedded_html_in_template_literals() {
+    let fs = MemoryFileSystem::default();
+    let mut console = BufferConsole::default();
+
+    let js_file = Utf8Path::new("file.js");
+    fs.insert(
+        js_file.into(),
+        r#"const tpl = html`<div    class="x"    id="y"   >hello</div>`;
+const plain = console.log(`<div    >untouched</div>`);
+"#
+        .as_bytes(),
+    );
+
+    fs.insert(
+        Utf8Path::new("biome.json").into(),
+        r#"{
+    "javascript": {
+        "experimentalEmbeddedSnippetsEnabled": true,
+        "formatter": {
+            "enabled": true
+        }
+    }
+}"#
+        .as_bytes(),
+    );
+
+    let (fs, result) = run_cli(
+        fs,
+        &mut console,
+        Args::from(["format", "--write", js_file.as_str()].as_slice()),
+    );
+
+    assert!(result.is_ok(), "run_cli returned {result:?}");
+
+    assert_cli_snapshot(SnapshotPayload::new(
+        module_path!(),
+        "should_format_embedded_html_in_template_literals",
+        fs,
+        console,
+        result,
+    ));
+}

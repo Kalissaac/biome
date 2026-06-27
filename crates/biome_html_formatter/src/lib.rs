@@ -6,7 +6,7 @@ use biome_formatter::prelude::Tag::{EndEmbedded, StartEmbedded};
 use biome_formatter::trivia::{FormatToken, format_skipped_token_trivia};
 use biome_formatter::{CstFormatContext, FormatOwnedWithRule, FormatRefWithRule, prelude::*};
 use biome_formatter::{FormatLanguage, FormatResult, Formatted, write};
-use biome_html_syntax::{HtmlLanguage, HtmlSyntaxNode, HtmlSyntaxToken};
+use biome_html_syntax::{HtmlLanguage, HtmlSyntaxNode, HtmlSyntaxNodeWithOffset, HtmlSyntaxToken};
 use biome_rowan::{AstNode, SyntaxToken, TextRange};
 use comments::HtmlCommentStyle;
 use context::HtmlFormatContext;
@@ -41,6 +41,20 @@ pub fn format_node(
         HtmlFormatLanguage::new(options),
         delegate_fmt_embedded_nodes,
     )
+}
+
+/// Formats an offset-aware HTML syntax tree.
+///
+/// This is used to format HTML embedded in another document (e.g. a JavaScript `html`
+/// tagged template literal), where the syntax tree carries the embedded content's offset
+/// within the parent document so that source positions line up.
+///
+/// It returns a [Formatted] document that can be printed to a string.
+pub fn format_node_with_offset(
+    options: HtmlFormatOptions,
+    root: &HtmlSyntaxNodeWithOffset,
+) -> FormatResult<Formatted<HtmlFormatContext>> {
+    biome_formatter::format_node_with_offset(root, HtmlFormatLanguage::new(options), false)
 }
 
 /// Used to get an object that knows how to format this object.
